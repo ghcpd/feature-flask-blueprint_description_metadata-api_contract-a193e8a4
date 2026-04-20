@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/flask
+- Local repo: /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_gpt-5.4_mtk7mpdj/repo  (read & edit files here)
+- Docker container: bugbash-986aeb73  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Blueprint CLI commands broken after upgrading to latest Flask
+
+Hi, I just upgraded Flask to the latest version and my blueprint CLI commands stopped working. I have several blueprints that register custom CLI commands, and I configure some of them with a custom group name so they appear under a different name in the `flask` CLI, and others I configure to merge directly into the top-level commands.
+
+After upgrading, all my CLI commands seem to ignore the group configuration I set up. Commands that should appear under a custom group name are instead appearing under the blueprint's own name. And commands that I configured to merge into the app's top-level CLI are now nested under a group instead.
+
+For example, I have a blueprint where I want the commands to show up as `flask customized custom` but instead I get `No such command 'customized'`. It seems like the group naming configuration is being completely ignored.
+
+My other blueprints that use the default grouping (where commands show up under the blueprint name) seem to work fine. It's only the ones where I explicitly configured a different CLI group behavior.
+
+I'm running Python 3.12 on Ubuntu. I tried clearing my pip cache and reinstalling from scratch but same issue. Could this be a Click compatibility problem? I noticed Flask updated some dependencies recently. Or maybe something changed with how blueprints initialize their command groups?
+
+This is blocking my deployment because we rely on these custom CLI commands for database migrations and scheduled tasks.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-986aeb73 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_gpt-5.4_mtk7mpdj/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-986aeb73 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_gpt-5.4_mtk7mpdj/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_gpt-5.4_mtk7mpdj/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-986aeb73 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_gpt-5.4_mtk7mpdj/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

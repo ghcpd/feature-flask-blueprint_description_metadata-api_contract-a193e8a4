@@ -52,6 +52,7 @@ class Blueprint(SansioBlueprint):
             subdomain=subdomain,
             url_defaults=url_defaults,
             root_path=root_path,
+            cli_group=cli_group,
             static_cache_timeout=static_cache_timeout,
         )
 
