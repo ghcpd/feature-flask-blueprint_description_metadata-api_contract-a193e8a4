@@ -1,0 +1,966 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `a7b6d7de-2697-4edf-be5e-359ac09bbdd9`  
+> - **Started:** 4/20/2026, 7:02:10 AM  
+> - **Duration:** 1m 18s  
+> - **Exported:** 4/20/2026, 7:03:28 AM  
+
+---
+
+<sub>⏱️ 2s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_6a0dad73.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_6a0dad73.txt.**
+
+/tmp/prompt_6a0dad73.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/flask
+7. - Local repo: /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo  (read & edit files here)
+8. - Docker container: bugbash-e95c059e  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Blueprint CLI commands broken after upgrading to latest Flask
+12. 
+13. Hi, I just upgraded Flask to the latest version and my blueprint CLI commands stopped working. I have several blueprints that register custom CLI commands, and I configure some of them with a custom group name so they appear under a different name in the `flask` CLI, and others I configure to merge directly into the top-level commands.
+14. 
+15. After upgrading, all my CLI commands seem to ignore the group configuration I set up. Commands that should appear under a custom group name are instead appearing under the blueprint's own name. And commands that I configured to merge into the app's top-level CLI are now nested under a group instead.
+16. 
+17. For example, I have a blueprint where I want the commands to show up as `flask customized custom` but instead I get `No such command 'customized'`. It seems like the group naming configuration is being completely ignored.
+18. 
+19. My other blueprints that use the default grouping (where commands show up under the blueprint name) seem to work fine. It's only the ones where I explicitly configured a different CLI group behavior.
+20. 
+21. I'm running Python 3.12 on Ubuntu. I tried clearing my pip cache and reinstalling from scratch but same issue. Could this be a Click compatibility problem? I noticed Flask updated some dependencies recently. Or maybe something changed with how blueprints initialize their command groups?
+22. 
+23. This is blocking my deployment because we rely on these custom CLI commands for database migrations and scheduled tasks.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-e95c059e bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-e95c059e bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-e95c059e bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `bash`
+
+**Check repo status and container image**
+
+$ git --no-pager status --short && printf '\nDEPS_IMAGE=%s\n' "$DEPS_IMAGE"
+
+```
+?? final_prompt.txt
+
+DEPS_IMAGE=
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `sql`
+
+**Track bugfix todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track bugfix todo",
+  "query": "INSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('fix-blueprint-cli-group', 'Fix blueprint CLI grouping', 'Investigate why Blueprint.cli_group metadata is ignored and restore correct CLI registration behavior.', 'in_progress');"
+}
+```
+
+</details>
+
+```
+1 row(s) inserted. Last inserted row ID: 1.
+```
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "cli_group|AppGroup|blueprint.*cli|add_command\\(",
+  "path": "/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>21 lines</summary>
+
+```
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py:167:        The ``cli_group`` parameter controls the name of the group under
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py:186:        cli_group: str | None = _sentinel,  # type: ignore[assignment]
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py:212:        self.cli_group = cli_group
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py:344:        cli_resolved_group = options.get("cli_group", self.cli_group)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py:351:                app.cli.add_command(self.cli)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py:354:                app.cli.add_command(self.cli)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:385:    ``blueprint.cli`` will always have an app context available, this
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:405:class AppGroup(click.Group):
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:425:            return super(AppGroup, self).command(*args, **kwargs)(f)  # type: ignore[no-any-return]
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:434:        :class:`AppGroup`.
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:436:        kwargs.setdefault("cls", AppGroup)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:531:class FlaskGroup(AppGroup):
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:532:    """Special subclass of the :class:`AppGroup` group that supports
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:594:            self.add_command(run_command)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:595:            self.add_command(shell_command)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:596:            self.add_command(routes_command)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py:605:            self.add_command(ep.load(), ep.name)
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/app.py:340:        self.cli = cli.AppGroup()
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py:7:from .cli import AppGroup
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py:41:        cli_group: str | None = _sentinel,  # type: ignore
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py:65:        self.cli = AppGroup()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo**
+
+"src/**/*.py" in /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo
+
+<details>
+<summary>24 matches</summary>
+
+```
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/json/__init__.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/json/tag.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/json/provider.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/app.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/testing.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/views.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/__main__.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/__init__.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sessions.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/templating.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/ctx.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/app.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/scaffold.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/signals.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/helpers.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/config.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/logging.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/typing.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/globals.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/debughelpers.py
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/wrappers.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it to Flask’s blueprint CLI registration path and am patching the regression there.
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/sansio/blueprints.py (lines 140-380)
+
+<details>
+<summary>241 lines</summary>
+
+```
+140.         blueprint.
+141.     :param static_folder: A folder with static files that should be
+142.         served by the blueprint's static route. The path is relative to
+143.         the blueprint's root path. Blueprint static files are disabled
+144.         by default.
+145.     :param static_url_path: The url to serve static files from.
+146.         Defaults to ``static_folder``. If the blueprint does not have
+147.         a ``url_prefix``, the app's static route will take precedence,
+148.         and the blueprint's static files won't be accessible.
+149.     :param template_folder: A folder with templates that should be added
+150.         to the app's template search path. The path is relative to the
+151.         blueprint's root path. Blueprint templates are disabled by
+152.         default. Blueprint templates have a lower precedence than those
+153.         in the app's templates folder.
+154.     :param url_prefix: A path to prepend to all of the blueprint's URLs,
+155.         to make them distinct from the rest of the app's routes.
+156.     :param subdomain: A subdomain that blueprint routes will match on by
+157.         default.
+158.     :param url_defaults: A dict of default values that blueprint routes
+159.         will receive by default.
+160.     :param root_path: By default, the blueprint will automatically set
+161.         this based on ``import_name``. In certain situations this
+162.         automatic detection can fail, so the path can be specified
+163.         manually instead.
+164. 
+165.     .. versionchanged:: 1.1.0
+166.         Blueprints have a ``cli`` group to register nested CLI commands.
+167.         The ``cli_group`` parameter controls the name of the group under
+168.         the ``flask`` command.
+169. 
+170.     .. versionadded:: 0.7
+171.     """
+172. 
+173.     _got_registered_once = False
+174. 
+175.     def __init__(
+176.         self,
+177.         name: str,
+178.         import_name: str,
+179.         static_folder: str | os.PathLike[str] | None = None,
+180.         static_url_path: str | None = None,
+181.         template_folder: str | os.PathLike[str] | None = None,
+182.         url_prefix: str | None = None,
+183.         subdomain: str | None = None,
+184.         url_defaults: dict[str, t.Any] | None = None,
+185.         root_path: str | None = None,
+186.         cli_group: str | None = _sentinel,  # type: ignore[assignment]
+187.         static_cache_timeout: timedelta | int | None = None,
+188.     ):
+189.         super().__init__(
+190.             import_name=import_name,
+191.             static_folder=static_folder,
+192.             static_url_path=static_url_path,
+193.             template_folder=template_folder,
+194.             root_path=root_path,
+195.         )
+196. 
+197.         if not name:
+198.             raise ValueError("'name' may not be empty.")
+199. 
+200.         if "." in name:
+201.             raise ValueError("'name' may not contain a dot '.' character.")
+202. 
+203.         self.name = name
+204.         self.url_prefix = url_prefix
+205.         self.subdomain = subdomain
+206.         self.deferred_functions: list[DeferredSetupFunction] = []
+207. 
+208.         if url_defaults is None:
+209.             url_defaults = {}
+210. 
+211.         self.url_values_defaults = url_defaults
+212.         self.cli_group = cli_group
+213.         self._blueprints: list[tuple[Blueprint, dict[str, t.Any]]] = []
+214. 
+215.         #: Per-blueprint static file cache timeout. When set, this overrides
+216.         #: the app's ``SEND_FILE_MAX_AGE_DEFAULT`` for this blueprint's
+217.         #: static files. Can be an int (seconds) or a timedelta.
+218.         self.static_cache_timeout = static_cache_timeout
+219. 
+220.     def _check_setup_finished(self, f_name: str) -> None:
+221.         if self._got_registered_once:
+222.             raise AssertionError(
+223.                 f"The setup method '{f_name}' can no longer be called on the blueprint"
+224.                 f" '{self.name}'. It has already been registered at least once, any"
+225.                 " changes will not be applied consistently.\n"
+226.                 "Make sure all imports, decorators, functions, etc. needed to set up"
+227.                 " the blueprint are done before registering it."
+228.             )
+229. 
+230.     @setupmethod
+231.     def record(self, func: DeferredSetupFunction) -> None:
+232.         """Registers a function that is called when the blueprint is
+233.         registered on the application.  This function is called with the
+234.         state as argument as returned by the :meth:`make_setup_state`
+235.         method.
+236.         """
+237.         self.deferred_functions.append(func)
+238. 
+239.     @setupmethod
+240.     def record_once(self, func: DeferredSetupFunction) -> None:
+241.         """Works like :meth:`record` but wraps the function in another
+242.         function that will ensure the function is only called once.  If the
+243.         blueprint is registered a second time on the application, the
+244.         function passed is not called.
+245.         """
+246. 
+247.         def wrapper(state: BlueprintSetupState) -> None:
+248.             if state.first_registration:
+249.                 func(state)
+250. 
+251.         self.record(update_wrapper(wrapper, func))
+252. 
+253.     def make_setup_state(
+254.         self, app: App, options: dict[str, t.Any], first_registration: bool = False
+255.     ) -> BlueprintSetupState:
+256.         """Creates an instance of :meth:`~flask.blueprints.BlueprintSetupState`
+257.         object that is later passed to the register callback functions.
+258.         Subclasses can override this to return a subclass of the setup state.
+259.         """
+260.         return BlueprintSetupState(self, app, options, first_registration)
+261. 
+262.     @setupmethod
+263.     def register_blueprint(self, blueprint: Blueprint, **options: t.Any) -> None:
+264.         """Register a :class:`~flask.Blueprint` on this blueprint. Keyword
+265.         arguments passed to this method will override the defaults set
+266.         on the blueprint.
+267. 
+268.         .. versionchanged:: 2.0.1
+269.             The ``name`` option can be used to change the (pre-dotted)
+270.             name the blueprint is registered with. This allows the same
+271.             blueprint to be registered multiple times with unique names
+272.             for ``url_for``.
+273. 
+274.         .. versionadded:: 2.0
+275.         """
+276.         if blueprint is self:
+277.             raise ValueError("Cannot register a blueprint on itself")
+278.         self._blueprints.append((blueprint, options))
+279. 
+280.     def register(self, app: App, options: dict[str, t.Any]) -> None:
+281.         """Called by :meth:`Flask.register_blueprint` to register all
+282.         views and callbacks registered on the blueprint with the
+283.         application. Creates a :class:`.BlueprintSetupState` and calls
+284.         each :meth:`record` callback with it.
+285. 
+286.         :param app: The application this blueprint is being registered
+287.             with.
+288.         :param options: Keyword arguments forwarded from
+289.             :meth:`~Flask.register_blueprint`.
+290. 
+291.         .. versionchanged:: 2.3
+292.             Nested blueprints now correctly apply subdomains.
+293. 
+294.         .. versionchanged:: 2.1
+295.             Registering the same blueprint with the same name multiple
+296.             times is an error.
+297. 
+298.         .. versionchanged:: 2.0.1
+299.             Nested blueprints are registered with their dotted name.
+300.             This allows different blueprints with the same name to be
+301.             nested at different locations.
+302. 
+303.         .. versionchanged:: 2.0.1
+304.             The ``name`` option can be used to change the (pre-dotted)
+305.             name the blueprint is registered with. This allows the same
+306.             blueprint to be registered multiple times with unique names
+307.             for ``url_for``.
+308.         """
+309.         name_prefix = options.get("name_prefix", "")
+310.         self_name = options.get("name", self.name)
+311.         name = f"{name_prefix}.{self_name}".lstrip(".")
+312. 
+313.         if name in app.blueprints:
+314.             bp_desc = "this" if app.blueprints[name] is self else "a different"
+315.             existing_at = f" '{name}'" if self_name != name else ""
+316. 
+317.             raise ValueError(
+318.                 f"The name '{self_name}' is already registered for"
+319.                 f" {bp_desc} blueprint{existing_at}. Use 'name=' to"
+320.                 f" provide a unique name."
+321.             )
+322. 
+323.         first_bp_registration = not any(bp is self for bp in app.blueprints.values())
+324.         first_name_registration = name not in app.blueprints
+325. 
+326.         app.blueprints[name] = self
+327.         self._got_registered_once = True
+328.         state = self.make_setup_state(app, options, first_bp_registration)
+329. 
+330.         if self.has_static_folder:
+331.             state.add_url_rule(
+332.                 f"{self.static_url_path}/<path:filename>",
+333.                 view_func=self.send_static_file,  # type: ignore[attr-defined]
+334.                 endpoint="static",
+335.             )
+336. 
+337.         # Merge blueprint data into parent.
+338.         if first_bp_registration or first_name_registration:
+339.             self._merge_blueprint_funcs(app, name)
+340. 
+341.         for deferred in self.deferred_functions:
+342.             deferred(state)
+343. 
+344.         cli_resolved_group = options.get("cli_group", self.cli_group)
+345. 
+346.         if self.cli.commands:
+347.             if cli_resolved_group is None:
+348.                 app.cli.commands.update(self.cli.commands)
+349.             elif cli_resolved_group is _sentinel:
+350.                 self.cli.name = name
+351.                 app.cli.add_command(self.cli)
+352.             else:
+353.                 self.cli.name = cli_resolved_group
+354.                 app.cli.add_command(self.cli)
+355. 
+356.         for blueprint, bp_options in self._blueprints:
+357.             bp_options = bp_options.copy()
+358.             bp_url_prefix = bp_options.get("url_prefix")
+359.             bp_subdomain = bp_options.get("subdomain")
+360. 
+361.             if bp_subdomain is None:
+362.                 bp_subdomain = blueprint.subdomain
+363. 
+364.             if state.subdomain is not None and bp_subdomain is not None:
+365.                 bp_options["subdomain"] = bp_subdomain + "." + state.subdomain
+366.             elif bp_subdomain is not None:
+367.                 bp_options["subdomain"] = bp_subdomain
+368.             elif state.subdomain is not None:
+369.                 bp_options["subdomain"] = state.subdomain
+370. 
+371.             if bp_url_prefix is None:
+372.                 bp_url_prefix = blueprint.url_prefix
+373. 
+374.             if state.url_prefix is not None and bp_url_prefix is not None:
+375.                 bp_options["url_prefix"] = (
+376.                     state.url_prefix.rstrip("/") + "/" + bp_url_prefix.lstrip("/")
+377.                 )
+378.             elif bp_url_prefix is not None:
+379.                 bp_options["url_prefix"] = bp_url_prefix
+380.             elif state.url_prefix is not None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py (lines 1-140)
+
+<details>
+<summary>140 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import os
+4. import typing as t
+5. from datetime import timedelta
+6. 
+7. from .cli import AppGroup
+8. from .globals import current_app
+9. from .helpers import send_from_directory
+10. from .sansio.blueprints import Blueprint as SansioBlueprint
+11. from .sansio.blueprints import BlueprintSetupState as BlueprintSetupState  # noqa
+12. from .sansio.scaffold import _sentinel
+13. 
+14. if t.TYPE_CHECKING:  # pragma: no cover
+15.     from .wrappers import Response
+16. 
+17. 
+18. class Blueprint(SansioBlueprint):
+19.     """A :class:`~flask.sansio.blueprints.Blueprint` subclass that adds
+20.     WSGI-specific functionality.
+21. 
+22.     :param description: A human-readable description of the blueprint's
+23.         purpose. Accessible via :attr:`description` and included in
+24.         :meth:`__repr__`.
+25. 
+26.     .. versionchanged:: 3.1
+27.         Added ``description`` and ``static_cache_timeout`` parameters.
+28.     """
+29. 
+30.     def __init__(
+31.         self,
+32.         name: str,
+33.         import_name: str,
+34.         static_folder: str | os.PathLike[str] | None = None,
+35.         static_url_path: str | None = None,
+36.         template_folder: str | os.PathLike[str] | None = None,
+37.         url_prefix: str | None = None,
+38.         subdomain: str | None = None,
+39.         url_defaults: dict[str, t.Any] | None = None,
+40.         root_path: str | None = None,
+41.         cli_group: str | None = _sentinel,  # type: ignore
+42.         static_cache_timeout: timedelta | int | None = None,
+43.         description: str | None = None,
+44.     ) -> None:
+45.         super().__init__(
+46.             name=name,
+47.             import_name=import_name,
+48.             static_folder=static_folder,
+49.             static_url_path=static_url_path,
+50.             template_folder=template_folder,
+51.             url_prefix=url_prefix,
+52.             subdomain=subdomain,
+53.             url_defaults=url_defaults,
+54.             root_path=root_path,
+55.             static_cache_timeout=static_cache_timeout,
+56.         )
+57. 
+58.         #: A human-readable description of this blueprint's purpose.
+59.         self.description = description
+60. 
+61.         #: The Click command group for registering CLI commands for this
+62.         #: object. The commands are available from the ``flask`` command
+63.         #: once the application has been discovered and blueprints have
+64.         #: been registered.
+65.         self.cli = AppGroup()
+66. 
+67.         # Set the name of the Click group in case someone wants to add
+68.         # the app's commands to another CLI tool.
+69.         self.cli.name = self.name
+70. 
+71.     def __repr__(self) -> str:
+72.         desc = f" {self.description!r}" if self.description else ""
+73.         return f"<{type(self).__name__} {self.name!r}{desc}>"
+74. 
+75.     def get_send_file_max_age(self, filename: str | None) -> int | None:
+76.         """Used by :func:`send_file` to determine the ``max_age`` cache
+77.         value for a given file path if it wasn't passed.
+78. 
+79.         By default, this returns :data:`SEND_FILE_MAX_AGE_DEFAULT` from
+80.         the configuration of :data:`~flask.current_app`. This defaults
+81.         to ``None``, which tells the browser to use conditional requests
+82.         instead of a timed cache, which is usually preferable.
+83. 
+84.         If :attr:`static_cache_timeout` is set on the blueprint, it takes
+85.         precedence over the app configuration for this blueprint's static
+86.         files.
+87. 
+88.         Note this is a duplicate of the same method in the Flask
+89.         class.
+90. 
+91.         .. versionchanged:: 3.1
+92.             Added per-blueprint ``static_cache_timeout`` support.
+93. 
+94.         .. versionchanged:: 2.0
+95.             The default configuration is ``None`` instead of 12 hours.
+96. 
+97.         .. versionadded:: 0.9
+98.         """
+99.         if self.static_cache_timeout is not None:
+100.             value = self.static_cache_timeout
+101.         else:
+102.             value = current_app.config["SEND_FILE_MAX_AGE_DEFAULT"]
+103. 
+104.         if value is None:
+105.             return None
+106. 
+107.         if isinstance(value, timedelta):
+108.             return int(value.total_seconds())
+109. 
+110.         return value  # type: ignore[no-any-return]
+111. 
+112.     def send_static_file(self, filename: str) -> Response:
+113.         """The view function used to serve files from
+114.         :attr:`static_folder`. A route is automatically registered for
+115.         this view at :attr:`static_url_path` if :attr:`static_folder` is
+116.         set.
+117. 
+118.         Note this is a duplicate of the same method in the Flask
+119.         class.
+120. 
+121.         .. versionadded:: 0.5
+122. 
+123.         """
+124.         if not self.has_static_folder:
+125.             raise RuntimeError("'static_folder' must be set to serve static_files.")
+126. 
+127.         # send_file only knows to call get_send_file_max_age on the app,
+128.         # call it here so it works for blueprints too.
+129.         max_age = self.get_send_file_max_age(filename)
+130.         return send_from_directory(
+131.             t.cast(str, self.static_folder), filename, max_age=max_age
+132.         )
+133. 
+134.     def open_resource(
+135.         self, resource: str, mode: str = "rb", encoding: str | None = "utf-8"
+136.     ) -> t.IO[t.AnyStr]:
+137.         """Open a resource file relative to :attr:`root_path` for reading. The
+138.         blueprint-relative equivalent of the app's :meth:`~.Flask.open_resource`
+139.         method.
+140.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/cli.py (lines 380-470)
+
+<details>
+<summary>91 lines</summary>
+
+```
+380. def with_appcontext(f: F) -> F:
+381.     """Wraps a callback so that it's guaranteed to be executed with the
+382.     script's application context.
+383. 
+384.     Custom commands (and their options) registered under ``app.cli`` or
+385.     ``blueprint.cli`` will always have an app context available, this
+386.     decorator is not required in that case.
+387. 
+388.     .. versionchanged:: 2.2
+389.         The app context is active for subcommands as well as the
+390.         decorated callback. The app context is always available to
+391.         ``app.cli`` command and parameter callbacks.
+392.     """
+393. 
+394.     @click.pass_context
+395.     def decorator(ctx: click.Context, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+396.         if not current_app:
+397.             app = ctx.ensure_object(ScriptInfo).load_app()
+398.             ctx.with_resource(app.app_context())
+399. 
+400.         return ctx.invoke(f, *args, **kwargs)
+401. 
+402.     return update_wrapper(decorator, f)  # type: ignore[return-value]
+403. 
+404. 
+405. class AppGroup(click.Group):
+406.     """This works similar to a regular click :class:`~click.Group` but it
+407.     changes the behavior of the :meth:`command` decorator so that it
+408.     automatically wraps the functions in :func:`with_appcontext`.
+409. 
+410.     Not to be confused with :class:`FlaskGroup`.
+411.     """
+412. 
+413.     def command(  # type: ignore[override]
+414.         self, *args: t.Any, **kwargs: t.Any
+415.     ) -> t.Callable[[t.Callable[..., t.Any]], click.Command]:
+416.         """This works exactly like the method of the same name on a regular
+417.         :class:`click.Group` but it wraps callbacks in :func:`with_appcontext`
+418.         unless it's disabled by passing ``with_appcontext=False``.
+419.         """
+420.         wrap_for_ctx = kwargs.pop("with_appcontext", True)
+421. 
+422.         def decorator(f: t.Callable[..., t.Any]) -> click.Command:
+423.             if wrap_for_ctx:
+424.                 f = with_appcontext(f)
+425.             return super(AppGroup, self).command(*args, **kwargs)(f)  # type: ignore[no-any-return]
+426. 
+427.         return decorator
+428. 
+429.     def group(  # type: ignore[override]
+430.         self, *args: t.Any, **kwargs: t.Any
+431.     ) -> t.Callable[[t.Callable[..., t.Any]], click.Group]:
+432.         """This works exactly like the method of the same name on a regular
+433.         :class:`click.Group` but it defaults the group class to
+434.         :class:`AppGroup`.
+435.         """
+436.         kwargs.setdefault("cls", AppGroup)
+437.         return super().group(*args, **kwargs)  # type: ignore[no-any-return]
+438. 
+439. 
+440. def _set_app(ctx: click.Context, param: click.Option, value: str | None) -> str | None:
+441.     if value is None:
+442.         return None
+443. 
+444.     info = ctx.ensure_object(ScriptInfo)
+445.     info.app_import_path = value
+446.     return value
+447. 
+448. 
+449. # This option is eager so the app will be available if --help is given.
+450. # --help is also eager, so --app must be before it in the param list.
+451. # no_args_is_help bypasses eager processing, so this option must be
+452. # processed manually in that case to ensure FLASK_APP gets picked up.
+453. _app_option = click.Option(
+454.     ["-A", "--app"],
+455.     metavar="IMPORT",
+456.     help=(
+457.         "The Flask application or factory function to load, in the form 'module:name'."
+458.         " Module can be a dotted import or file path. Name is not required if it is"
+459.         " 'app', 'application', 'create_app', or 'make_app', and can be 'name(args)' to"
+460.         " pass arguments."
+461.     ),
+462.     is_eager=True,
+463.     expose_value=False,
+464.     callback=_set_app,
+465. )
+466. 
+467. 
+468. def _set_debug(ctx: click.Context, param: click.Option, value: bool) -> bool | None:
+469.     # If the flag isn't provided, it will default to False. Don't use
+470.     # that, let debug be set by env in that case.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+I found the regression: the blueprint constructor stopped forwarding `cli_group`, so non-default CLI grouping was silently ignored. Applying the one-line fix now.
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `bash`
+
+**Run blueprint CLI regression test**
+
+$ docker exec bugbash-e95c059e bash -lc 'cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs'
+
+<details>
+<summary>44 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 1 item
+
+tests/test_cli.py::test_cli_blueprints FAILED
+
+=================================== FAILURES ===================================
+_____________________________ test_cli_blueprints ______________________________
+
+app = <Flask 'flask_test'>
+
+    def test_cli_blueprints(app):
+        """Test blueprint commands register correctly to the application"""
+        custom = Blueprint("custom", __name__, cli_group="customized")
+        nested = Blueprint("nested", __name__)
+        merged = Blueprint("merged", __name__, cli_group=None)
+        late = Blueprint("late", __name__)
+    
+        @custom.cli.command("custom")
+        def custom_command():
+            click.echo("custom_result")
+    
+        @nested.cli.command("nested")
+        def nested_command():
+            click.echo("nested_result")
+    
+        @merged.cli.command("merged")
+        def merged_command():
+            click.echo("merged_result")
+    
+        @late.cli.command("late")
+        def late_command():
+            click.echo("late_result")
+    
+        app.register_blueprint(custom)
+        app.register_blueprint(nested)
+        app.register_blueprint(merged)
+        app.register_blueprint(late, cli_group="late_registration")
+    
+        app_runner = app.test_cli_runner()
+    
+        result = app_runner.invoke(args=["customized", "custom"])
+>       assert "custom_result" in result.output
+E       assert 'custom_result' in "Usage: flask_test [OPTIONS] COMMAND [ARGS]...\nTry 'flask_test --help' for help.\n\nError: No such command 'customized'.\n"
+E        +  where "Usage: flask_test [OPTIONS] COMMAND [ARGS]...\nTry 'flask_test --help' for help.\n\nError: No such command 'customized'.\n" = <Result SystemExit(2)>.output
+
+tests/test_cli.py:680: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_cli_blueprints - assert 'custom_result' in "Us...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.13s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py\n@@\n         super().__init__(\n             name=name,\n             import_name=import_name,\n             static_folder=static_folder,\n             static_url_path=static_url_path,\n             template_folder=template_folder,\n             url_prefix=url_prefix,\n             subdomain=subdomain,\n             url_defaults=url_defaults,\n             root_path=root_path,\n+            cli_group=cli_group,\n             static_cache_timeout=static_cache_timeout,\n         )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo/src/flask/blueprints.py
+```
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `bash`
+
+**Validate blueprint CLI fix**
+
+$ docker exec bugbash-e95c059e bash -lc 'cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs && python3 -m pytest tests/test_cli.py -q'
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 1 item
+
+tests/test_cli.py::test_cli_blueprints PASSED
+
+============================== 1 passed in 0.03s ===============================
+..........................................................               [100%]
+58 passed in 0.22s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `sql`
+
+**Complete bugfix todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete bugfix todo",
+  "query": "UPDATE todos SET status = 'done', updated_at = CURRENT_TIMESTAMP WHERE id = 'fix-blueprint-cli-group';"
+}
+```
+
+</details>
+
+```
+1 row(s) updated.
+```
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_goldeneye_so0hxcqj/repo && git --no-pager diff -- src/flask/blueprints.py
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py
+index dca3059..26ee9d3 100644
+--- a/src/flask/blueprints.py
++++ b/src/flask/blueprints.py
+@@ -52,6 +52,7 @@ class Blueprint(SansioBlueprint):
+             subdomain=subdomain,
+             url_defaults=url_defaults,
+             root_path=root_path,
++            cli_group=cli_group,
+             static_cache_timeout=static_cache_timeout,
+         )
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 18s</sub>
+
+### 💬 Copilot
+
+**Fixed.** `Blueprint.__init__` now forwards `cli_group` to the underlying sans-IO blueprint, so custom blueprint CLI grouping works again: custom names are honored, `cli_group=None` merges commands into the top level, and registration-time overrides behave correctly.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
