@@ -1,0 +1,659 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `7e8724c5-9db1-49d4-8504-ecd0463fb619`  
+> - **Started:** 4/20/2026, 7:02:10 AM  
+> - **Duration:** 1m 15s  
+> - **Exported:** 4/20/2026, 7:03:25 AM  
+
+---
+
+<sub>⏱️ 2s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_4dfec10f.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_4dfec10f.txt.**
+
+/tmp/prompt_4dfec10f.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/flask
+7. - Local repo: /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo  (read & edit files here)
+8. - Docker container: bugbash-4e82d5d4  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Blueprint CLI commands broken after upgrading to latest Flask
+12. 
+13. Hi, I just upgraded Flask to the latest version and my blueprint CLI commands stopped working. I have several blueprints that register custom CLI commands, and I configure some of them with a custom group name so they appear under a different name in the `flask` CLI, and others I configure to merge directly into the top-level commands.
+14. 
+15. After upgrading, all my CLI commands seem to ignore the group configuration I set up. Commands that should appear under a custom group name are instead appearing under the blueprint's own name. And commands that I configured to merge into the app's top-level CLI are now nested under a group instead.
+16. 
+17. For example, I have a blueprint where I want the commands to show up as `flask customized custom` but instead I get `No such command 'customized'`. It seems like the group naming configuration is being completely ignored.
+18. 
+19. My other blueprints that use the default grouping (where commands show up under the blueprint name) seem to work fine. It's only the ones where I explicitly configured a different CLI group behavior.
+20. 
+21. I'm running Python 3.12 on Ubuntu. I tried clearing my pip cache and reinstalling from scratch but same issue. Could this be a Click compatibility problem? I noticed Flask updated some dependencies recently. Or maybe something changed with how blueprints initialize their command groups?
+22. 
+23. This is blocking my deployment because we rely on these custom CLI commands for database migrations and scheduled tasks.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-4e82d5d4 bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-4e82d5d4 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-4e82d5d4 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src
+
+```
+flask
+```
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask
+
+<details>
+<summary>21 lines</summary>
+
+```
+__init__.py
+__main__.py
+app.py
+blueprints.py
+cli.py
+config.py
+ctx.py
+debughelpers.py
+globals.py
+helpers.py
+json
+logging.py
+py.typed
+sansio
+sessions.py
+signals.py
+templating.py
+testing.py
+typing.py
+views.py
+wrappers.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/blueprints.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/blueprints.py
+
+<details>
+<summary>170 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import os
+4. import typing as t
+5. from datetime import timedelta
+6. 
+7. from .cli import AppGroup
+8. from .globals import current_app
+9. from .helpers import send_from_directory
+10. from .sansio.blueprints import Blueprint as SansioBlueprint
+11. from .sansio.blueprints import BlueprintSetupState as BlueprintSetupState  # noqa
+12. from .sansio.scaffold import _sentinel
+13. 
+14. if t.TYPE_CHECKING:  # pragma: no cover
+15.     from .wrappers import Response
+16. 
+17. 
+18. class Blueprint(SansioBlueprint):
+19.     """A :class:`~flask.sansio.blueprints.Blueprint` subclass that adds
+20.     WSGI-specific functionality.
+21. 
+22.     :param description: A human-readable description of the blueprint's
+23.         purpose. Accessible via :attr:`description` and included in
+24.         :meth:`__repr__`.
+25. 
+26.     .. versionchanged:: 3.1
+27.         Added ``description`` and ``static_cache_timeout`` parameters.
+28.     """
+29. 
+30.     def __init__(
+31.         self,
+32.         name: str,
+33.         import_name: str,
+34.         static_folder: str | os.PathLike[str] | None = None,
+35.         static_url_path: str | None = None,
+36.         template_folder: str | os.PathLike[str] | None = None,
+37.         url_prefix: str | None = None,
+38.         subdomain: str | None = None,
+39.         url_defaults: dict[str, t.Any] | None = None,
+40.         root_path: str | None = None,
+41.         cli_group: str | None = _sentinel,  # type: ignore
+42.         static_cache_timeout: timedelta | int | None = None,
+43.         description: str | None = None,
+44.     ) -> None:
+45.         super().__init__(
+46.             name=name,
+47.             import_name=import_name,
+48.             static_folder=static_folder,
+49.             static_url_path=static_url_path,
+50.             template_folder=template_folder,
+51.             url_prefix=url_prefix,
+52.             subdomain=subdomain,
+53.             url_defaults=url_defaults,
+54.             root_path=root_path,
+55.             static_cache_timeout=static_cache_timeout,
+56.         )
+57. 
+58.         #: A human-readable description of this blueprint's purpose.
+59.         self.description = description
+60. 
+61.         #: The Click command group for registering CLI commands for this
+62.         #: object. The commands are available from the ``flask`` command
+63.         #: once the application has been discovered and blueprints have
+64.         #: been registered.
+65.         self.cli = AppGroup()
+66. 
+67.         # Set the name of the Click group in case someone wants to add
+68.         # the app's commands to another CLI tool.
+69.         self.cli.name = self.name
+70. 
+71.     def __repr__(self) -> str:
+72.         desc = f" {self.description!r}" if self.description else ""
+73.         return f"<{type(self).__name__} {self.name!r}{desc}>"
+74. 
+75.     def get_send_file_max_age(self, filename: str | None) -> int | None:
+76.         """Used by :func:`send_file` to determine the ``max_age`` cache
+77.         value for a given file path if it wasn't passed.
+78. 
+79.         By default, this returns :data:`SEND_FILE_MAX_AGE_DEFAULT` from
+80.         the configuration of :data:`~flask.current_app`. This defaults
+81.         to ``None``, which tells the browser to use conditional requests
+82.         instead of a timed cache, which is usually preferable.
+83. 
+84.         If :attr:`static_cache_timeout` is set on the blueprint, it takes
+85.         precedence over the app configuration for this blueprint's static
+86.         files.
+87. 
+88.         Note this is a duplicate of the same method in the Flask
+89.         class.
+90. 
+91.         .. versionchanged:: 3.1
+92.             Added per-blueprint ``static_cache_timeout`` support.
+93. 
+94.         .. versionchanged:: 2.0
+95.             The default configuration is ``None`` instead of 12 hours.
+96. 
+97.         .. versionadded:: 0.9
+98.         """
+99.         if self.static_cache_timeout is not None:
+100.             value = self.static_cache_timeout
+101.         else:
+102.             value = current_app.config["SEND_FILE_MAX_AGE_DEFAULT"]
+103. 
+104.         if value is None:
+105.             return None
+106. 
+107.         if isinstance(value, timedelta):
+108.             return int(value.total_seconds())
+109. 
+110.         return value  # type: ignore[no-any-return]
+111. 
+112.     def send_static_file(self, filename: str) -> Response:
+113.         """The view function used to serve files from
+114.         :attr:`static_folder`. A route is automatically registered for
+115.         this view at :attr:`static_url_path` if :attr:`static_folder` is
+116.         set.
+117. 
+118.         Note this is a duplicate of the same method in the Flask
+119.         class.
+120. 
+121.         .. versionadded:: 0.5
+122. 
+123.         """
+124.         if not self.has_static_folder:
+125.             raise RuntimeError("'static_folder' must be set to serve static_files.")
+126. 
+127.         # send_file only knows to call get_send_file_max_age on the app,
+128.         # call it here so it works for blueprints too.
+129.         max_age = self.get_send_file_max_age(filename)
+130.         return send_from_directory(
+131.             t.cast(str, self.static_folder), filename, max_age=max_age
+132.         )
+133. 
+134.     def open_resource(
+135.         self, resource: str, mode: str = "rb", encoding: str | None = "utf-8"
+136.     ) -> t.IO[t.AnyStr]:
+137.         """Open a resource file relative to :attr:`root_path` for reading. The
+138.         blueprint-relative equivalent of the app's :meth:`~.Flask.open_resource`
+139.         method.
+140. 
+141.         :param resource: Path to the resource relative to :attr:`root_path`.
+142.         :param mode: Open the file in this mode. Only reading is supported,
+143.             valid values are ``"r"`` (or ``"rt"``) and ``"rb"``.
+144.         :param encoding: Open the file with this encoding when opening in text
+145.             mode. This is ignored when opening in binary mode.
+146. 
+147.         :raises ValueError: If the mode is not valid for reading, or if the
+148.             resource path attempts to traverse outside :attr:`root_path`.
+149. 
+150.         .. versionchanged:: 3.1
+151.             Added path traversal validation and the ``encoding`` parameter.
+152.         """
+153.         if mode not in {"r", "rt", "rb"}:
+154.             raise ValueError("Resources can only be opened for reading.")
+155. 
+156.         path = os.path.join(self.root_path, resource)
+157.         normalized = os.path.normpath(path)
+158. 
+159.         # Prevent directory traversal outside of root_path
+160.         if not normalized.startswith(os.path.normpath(self.root_path)):
+161.             raise ValueError(
+162.                 f"Resource path '{resource}' must not escape the"
+163.                 f" blueprint's root path."
+164.             )
+165. 
+166.         if mode == "rb":
+167.             return open(normalized, mode)  # pyright: ignore
+168. 
+169.         return open(normalized, mode, encoding=encoding)
+170.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/cli.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/cli.py
+
+```
+File too large to read at once (35.9 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio
+
+```
+README.md
+app.py
+blueprints.py
+scaffold.py
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py
+
+```
+File too large to read at once (26.7 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask**
+
+"cli_group" (/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask)
+
+```
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/blueprints.py:41:        cli_group: str | None = _sentinel,  # type: ignore
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py:167:        The ``cli_group`` parameter controls the name of the group under
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py:186:        cli_group: str | None = _sentinel,  # type: ignore[assignment]
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py:212:        self.cli_group = cli_group
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py:344:        cli_resolved_group = options.get("cli_group", self.cli_group)
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py (lines 160-220)
+
+<details>
+<summary>61 lines</summary>
+
+```
+160.     :param root_path: By default, the blueprint will automatically set
+161.         this based on ``import_name``. In certain situations this
+162.         automatic detection can fail, so the path can be specified
+163.         manually instead.
+164. 
+165.     .. versionchanged:: 1.1.0
+166.         Blueprints have a ``cli`` group to register nested CLI commands.
+167.         The ``cli_group`` parameter controls the name of the group under
+168.         the ``flask`` command.
+169. 
+170.     .. versionadded:: 0.7
+171.     """
+172. 
+173.     _got_registered_once = False
+174. 
+175.     def __init__(
+176.         self,
+177.         name: str,
+178.         import_name: str,
+179.         static_folder: str | os.PathLike[str] | None = None,
+180.         static_url_path: str | None = None,
+181.         template_folder: str | os.PathLike[str] | None = None,
+182.         url_prefix: str | None = None,
+183.         subdomain: str | None = None,
+184.         url_defaults: dict[str, t.Any] | None = None,
+185.         root_path: str | None = None,
+186.         cli_group: str | None = _sentinel,  # type: ignore[assignment]
+187.         static_cache_timeout: timedelta | int | None = None,
+188.     ):
+189.         super().__init__(
+190.             import_name=import_name,
+191.             static_folder=static_folder,
+192.             static_url_path=static_url_path,
+193.             template_folder=template_folder,
+194.             root_path=root_path,
+195.         )
+196. 
+197.         if not name:
+198.             raise ValueError("'name' may not be empty.")
+199. 
+200.         if "." in name:
+201.             raise ValueError("'name' may not contain a dot '.' character.")
+202. 
+203.         self.name = name
+204.         self.url_prefix = url_prefix
+205.         self.subdomain = subdomain
+206.         self.deferred_functions: list[DeferredSetupFunction] = []
+207. 
+208.         if url_defaults is None:
+209.             url_defaults = {}
+210. 
+211.         self.url_values_defaults = url_defaults
+212.         self.cli_group = cli_group
+213.         self._blueprints: list[tuple[Blueprint, dict[str, t.Any]]] = []
+214. 
+215.         #: Per-blueprint static file cache timeout. When set, this overrides
+216.         #: the app's ``SEND_FILE_MAX_AGE_DEFAULT`` for this blueprint's
+217.         #: static files. Can be an int (seconds) or a timedelta.
+218.         self.static_cache_timeout = static_cache_timeout
+219. 
+220.     def _check_setup_finished(self, f_name: str) -> None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/sansio/blueprints.py (lines 330-380)
+
+<details>
+<summary>51 lines</summary>
+
+```
+330.         if self.has_static_folder:
+331.             state.add_url_rule(
+332.                 f"{self.static_url_path}/<path:filename>",
+333.                 view_func=self.send_static_file,  # type: ignore[attr-defined]
+334.                 endpoint="static",
+335.             )
+336. 
+337.         # Merge blueprint data into parent.
+338.         if first_bp_registration or first_name_registration:
+339.             self._merge_blueprint_funcs(app, name)
+340. 
+341.         for deferred in self.deferred_functions:
+342.             deferred(state)
+343. 
+344.         cli_resolved_group = options.get("cli_group", self.cli_group)
+345. 
+346.         if self.cli.commands:
+347.             if cli_resolved_group is None:
+348.                 app.cli.commands.update(self.cli.commands)
+349.             elif cli_resolved_group is _sentinel:
+350.                 self.cli.name = name
+351.                 app.cli.add_command(self.cli)
+352.             else:
+353.                 self.cli.name = cli_resolved_group
+354.                 app.cli.add_command(self.cli)
+355. 
+356.         for blueprint, bp_options in self._blueprints:
+357.             bp_options = bp_options.copy()
+358.             bp_url_prefix = bp_options.get("url_prefix")
+359.             bp_subdomain = bp_options.get("subdomain")
+360. 
+361.             if bp_subdomain is None:
+362.                 bp_subdomain = blueprint.subdomain
+363. 
+364.             if state.subdomain is not None and bp_subdomain is not None:
+365.                 bp_options["subdomain"] = bp_subdomain + "." + state.subdomain
+366.             elif bp_subdomain is not None:
+367.                 bp_options["subdomain"] = bp_subdomain
+368.             elif state.subdomain is not None:
+369.                 bp_options["subdomain"] = state.subdomain
+370. 
+371.             if bp_url_prefix is None:
+372.                 bp_url_prefix = blueprint.url_prefix
+373. 
+374.             if state.url_prefix is not None and bp_url_prefix is not None:
+375.                 bp_options["url_prefix"] = (
+376.                     state.url_prefix.rstrip("/") + "/" + bp_url_prefix.lstrip("/")
+377.                 )
+378.             elif bp_url_prefix is not None:
+379.                 bp_options["url_prefix"] = bp_url_prefix
+380.             elif state.url_prefix is not None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+Now I can see the bug. In `blueprints.py`, the `Blueprint.__init__` accepts `cli_group` parameter but doesn't pass it to `super().__init__()`. The parent class (`SansioBlueprint`) sets `self.cli_group` in its `__init__`, but since `cli_group` is never forwarded, it always defaults to `_sentinel`.
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/blueprints.py.**
+
+/tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/blueprints.py
+
+```
+File /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo/src/flask/blueprints.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests to validate:
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `bash`
+
+**Run blueprint CLI tests**
+
+$ docker exec bugbash-4e82d5d4 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_blueprints -xvs"
+
+<details>
+<summary>10 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 1 item
+
+tests/test_cli.py::test_cli_blueprints PASSED
+
+============================== 1 passed in 0.10s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### 💬 Copilot
+
+Test passes. Let me verify the final diff:
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-flask-blueprint_description_metadata-api_contract-a193e8a4_claude-opus-4.6_kcw9k1lt/repo && git diff
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py
+index dca3059..26ee9d3 100644
+--- a/src/flask/blueprints.py
++++ b/src/flask/blueprints.py
+@@ -52,6 +52,7 @@ class Blueprint(SansioBlueprint):
+             subdomain=subdomain,
+             url_defaults=url_defaults,
+             root_path=root_path,
++            cli_group=cli_group,
+             static_cache_timeout=static_cache_timeout,
+         )
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### 💬 Copilot
+
+**Fix:** The `Blueprint.__init__` in `blueprints.py` accepted a `cli_group` parameter but never passed it to `super().__init__()`. This caused `self.cli_group` to always be `_sentinel` (the default), ignoring any custom group configuration. Adding `cli_group=cli_group` to the `super().__init__()` call fixes the issue.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
